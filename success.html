@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Enquiry Received | ANURAG CREATIONS</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #050505;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      overflow: hidden;
+    }
+
+    .success-container {
+      width: 100%;
+      max-width: 650px;
+      padding: 65px 35px;
+      text-align: center;
+      background: linear-gradient(145deg, #0b1722, #07090d);
+      border: 1px solid rgba(0,163,255,0.35);
+      border-radius: 22px;
+      box-shadow: 0 0 60px rgba(0,163,255,0.12);
+      animation: appear 0.8s ease;
+    }
+
+    .success-icon {
+      width: 95px;
+      height: 95px;
+      margin: 0 auto 30px;
+      border: 2px solid #00a3ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00a3ff;
+      font-size: 48px;
+      box-shadow: 0 0 35px rgba(0,163,255,0.25);
+    }
+
+    .tag {
+      color: #00a3ff;
+      font-size: 11px;
+      letter-spacing: 5px;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 25px 0 18px;
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.2;
+    }
+
+    h1 span {
+      color: #00a3ff;
+    }
+
+    p {
+      color: #999;
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 450px;
+      margin: auto;
+    }
+
+    .home-btn {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 16px 28px;
+      background: #00a3ff;
+      color: #050505;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .home-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 25px #00a3ff;
+    }
+
+    .footer-text {
+      margin-top: 45px;
+      color: #555;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="success-container">
+
+    <div class="success-icon">✓</div>
+
+    <div class="tag">ANURAG CREATIONS</div>
+
+    <h1>ENQUIRY <span>RECEIVED!</span></h1>
+
+    <p>
+      Thank you for reaching out to us.
+      Your enquiry has been submitted successfully.
+      We will review your project details before getting back to you.
+    </p>
+
+    <a href="index.html" class="home-btn">
+      BACK TO HOME ↗
+    </a>
+
+    <div class="footer-text">
+      WE CREATE DIGITAL EXPERIENCES.
+    </div>
+
+  </div>
+
+</body>
+</html>
