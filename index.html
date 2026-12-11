@@ -1,507 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="ANURAG CREATIONS creates modern websites, graphic designs and creative digital experiences.">
+  <meta name="theme-color" content="#050914">
 
   <title>ANURAG CREATIONS | Digital Creative Studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="We create digital experiences through web design, development and creative visuals.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
+  <div class="loader" id="pageLoader">
+  <div class="loader-content">
+    <div class="loader-logo">AC<span>.</span></div>
 
-  <div id="star-background"></div>
+    <h2>ANURAG CREATIONS</h2>
+    <p>CRAFTING DIGITAL EXPERIENCES</p>
 
-  <!-- NAVBAR -->
-  <header class="navbar">
-
-    <div class="brand-logo">
-      <div class="logo-box">AC</div>
-      <div class="brand-name">ANURAG<br>CREATIONS</div>
+    <div class="loader-bar">
+      <div class="loader-progress" id="loaderProgress"></div>
     </div>
 
-    <nav>
+    <span class="loader-percent" id="loaderPercent">0%</span>
+  </div>
+</div>
+  <div class="page-glow"></div>
+  <div class="noise"></div>
+
+  <header class="navbar">
+    <a href="#home" class="brand">
+  <img src="favicon.svg" alt="AC Logo" class="brand-logo">
+
+  <span class="brand-name">
+    ANURAG
+    <b>CREATIONS</b>
+  </span>
+</a>
+
+    <nav class="nav-links" id="navLinks">
       <a href="#home">Home</a>
-      <a href="#about">About</a>
       <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
+      <a href="#work">Our Work</a>
+      <a href="#about">About</a>
+      <a href="#pricing">Pricing</a>
     </nav>
 
-    <a href="#contact" class="contact-btn">Let's Talk ↗</a>
+    <a href="#contact" class="nav-cta">Let's Talk <i data-lucide="arrow-up-right"></i></a>
 
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <i data-lucide="menu"></i>
+    </button>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-
-    <div class="hero-content">
-
-      <span class="hero-tag">WELCOME TO ANURAG CREATIONS</span>
-
-      <h1>
-        WE CREATE<br>
-        <span>DIGITAL EXPERIENCES.</span>
-      </h1>
-
-      <p>
-        We design beautiful websites and creative digital solutions
-        that help ideas come to life.
-      </p>
-
-      <a href="#projects" class="hero-btn">EXPLORE OUR WORK ↗</a>
-
-    </div>
-
-    <div class="hero-glow"></div>
-    <div class="planet-container" id="planet-container"></div>
-
-  </section>
-
-  <!-- ABOUT -->
-  <section class="about" id="about">
-
-    <div class="about-tag">WHO WE ARE</div>
-
-    <h2>TURNING IDEAS INTO <span>REALITY.</span></h2>
-
-    <p class="about-description">
-      ANURAG CREATIONS is a digital creative studio focused on
-      building beautiful websites, stunning graphics and creative
-      digital experiences.
-    </p>
-
-    <div class="about-cards">
-
-      <div class="about-card">
-        <h3>01</h3>
-        <h4>Creative Design</h4>
-        <p>Unique designs made to stand out.</p>
-      </div>
-
-      <div class="about-card">
-        <h3>02</h3>
-        <h4>Modern Websites</h4>
-        <p>Beautiful and responsive web experiences.</p>
-      </div>
-
-      <div class="about-card">
-        <h3>03</h3>
-        <h4>Digital Vision</h4>
-        <p>Ideas transformed into digital projects.</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- SERVICES -->
-  <section class="services" id="services">
-
-    <div class="services-tag">WHAT WE DO</div>
-
-    <h2>OUR <span>SERVICES.</span></h2>
-
-    <p class="services-description">
-      Creative digital solutions to bring your ideas to life.
-    </p>
-
-    <div class="services-grid">
-
-      <div class="service-card">
-        <div class="service-number">01 / WEB</div>
-        <div class="service-icon">⌘</div>
-        <h3>Website Development</h3>
-        <p>Modern, responsive and beautiful websites for your ideas and projects.</p>
-        <span class="service-arrow">↗</span>
-      </div>
-
-      <div class="service-card">
-        <div class="service-number">02 / DESIGN</div>
-        <div class="service-icon">✳</div>
-        <h3>Graphic Designing</h3>
-        <p>Creative logos, posters, banners and digital graphics.</p>
-        <span class="service-arrow">↗</span>
-      </div>
-
-      <div class="service-card">
-        <div class="service-number">03 / VIDEO</div>
-        <div class="service-icon">▶</div>
-        <h3>Video Editing</h3>
-        <p>Engaging video edits for social media and creative projects.</p>
-        <span class="service-arrow">↗</span>
-      </div>
-
-      <div class="service-card">
-        <div class="service-number">04 / CREATIVE</div>
-        <div class="service-icon">✧</div>
-        <h3>Creative Projects</h3>
-        <p>Unique digital concepts and custom creative experiences.</p>
-        <span class="service-arrow">↗</span>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="projects" id="projects">
-
-    <div class="projects-tag">OUR SELECTED WORK</div>
-
-    <h2>FEATURED <span>PROJECTS.</span></h2>
-
-    <p class="projects-description">
-      A collection of ideas transformed into digital experiences.
-    </p>
-
-    <div class="projects-grid">
-
-      <div class="project-card">
-        <div class="project-visual visual-one">
-          <span>01</span>
-          <h3>WEB<br>EXPERIENCE</h3>
-        </div>
-
-        <div class="project-info">
-          <div>
-            <h3>Modern Website</h3>
-            <p>Website Development</p>
-          </div>
-          <span>↗</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-visual visual-two">
-          <span>02</span>
-          <h3>CREATIVE<br>DESIGN</h3>
-        </div>
-
-        <div class="project-info">
-          <div>
-            <h3>Brand Identity</h3>
-            <p>Graphic Designing</p>
-          </div>
-          <span>↗</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-visual visual-three">
-          <span>03</span>
-          <h3>MOTION<br>STUDIO</h3>
-        </div>
-
-        <div class="project-info">
-          <div>
-            <h3>Visual Stories</h3>
-            <p>Video Editing</p>
-          </div>
-          <span>↗</span>
-        </div>
-      </div>
-
-    </div>
-
-    <p class="projects-note">
-      Concept previews — real project showcases will be added as work is completed.
-    </p>
-
-  </section>
-
-  <!-- PACKAGES -->
-  <section class="packages" id="packages">
-
-    <div class="packages-tag">SIMPLE & FLEXIBLE</div>
-
-    <h2>OUR <span>PACKAGES.</span></h2>
-
-    <p class="packages-description">
-      The right creative solution for every idea.
-    </p>
-
-    <div class="packages-grid">
-
-      <div class="package-card">
-
-        <div class="package-number">01 / STARTER</div>
-
-        <h3>Starter</h3>
-        <p class="package-subtitle">For simple creative ideas.</p>
-
-        <div class="package-price">₹499 <span>/ starting</span></div>
-
-        <ul>
-          <li>Basic creative design</li>
-          <li>Clean and modern layout</li>
-          <li>Mobile-friendly design</li>
-          <li>Basic revisions</li>
-        </ul>
-
-        <a href="#contact" class="package-btn">GET STARTED ↗</a>
-
-      </div>
-
-      <div class="package-card featured-package">
-
-        <div class="package-badge">POPULAR CHOICE</div>
-
-        <div class="package-number">02 / PROFESSIONAL</div>
-
-        <h3>Professional</h3>
-        <p class="package-subtitle">For bigger digital projects.</p>
-
-        <div class="package-price">₹999 <span>/ starting</span></div>
-
-        <ul>
-          <li>Custom website or design</li>
-          <li>Premium visual experience</li>
-          <li>Responsive layout</li>
-          <li>Extra revisions</li>
-        </ul>
-
-        <a href="#contact" class="package-btn">CHOOSE PLAN ↗</a>
-
-      </div>
-
-      <div class="package-card">
-
-        <div class="package-number">03 / CUSTOM</div>
-
-        <h3>Custom Project</h3>
-        <p class="package-subtitle">Made around your vision.</p>
-
-        <div class="package-price">Let's Talk</div>
-
-        <ul>
-          <li>Personalised requirements</li>
-          <li>Unique creative solution</li>
-          <li>Flexible project scope</li>
-          <li>Custom quotation</li>
-        </ul>
-
-        <a href="#contact" class="package-btn">DISCUSS PROJECT ↗</a>
-
-      </div>
-
-    </div>
-
-    <p class="packages-note">
-      Final pricing depends on project requirements and scope.
-    </p>
-
-  </section>
-
-  <!-- PROCESS -->
-  <section class="process" id="process">
-
-    <div class="process-tag">HOW WE WORK</div>
-
-    <h2>OUR <span>PROCESS.</span></h2>
-
-    <p class="process-description">
-      From your first idea to the final digital experience.
-    </p>
-
-    <div class="process-grid">
-
-      <div class="process-card">
-        <div class="process-number">01</div>
-        <div class="process-icon">✦</div>
-        <h3>Share Your Idea</h3>
-        <p>Tell us about your project and what you want to create.</p>
-      </div>
-
-      <div class="process-card">
-        <div class="process-number">02</div>
-        <div class="process-icon">◈</div>
-        <h3>Planning & Design</h3>
-        <p>We plan the project and create a design based on your needs.</p>
-      </div>
-
-      <div class="process-card">
-        <div class="process-number">03</div>
-        <div class="process-icon">⌘</div>
-        <h3>Development</h3>
-        <p>We build, edit or design your project with care.</p>
-      </div>
-
-      <div class="process-card">
-        <div class="process-number">04</div>
-        <div class="process-icon">✓</div>
-        <h3>Final Delivery</h3>
-        <p>We review the work and deliver the completed project.</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- CONTACT / ORDER FORM -->
-  <section class="contact" id="contact">
-
-    <div class="contact-tag">LET'S WORK TOGETHER</div>
-
-    <h2>START YOUR <span>PROJECT.</span></h2>
-
-    <p class="contact-description">
-      Have an idea? Tell us about it. Let's create something amazing.
-    </p>
-
-    <div class="contact-container">
-
-      <div class="contact-info">
-
-        <span class="contact-small">ANURAG CREATIONS</span>
-
-        <h3>Let's turn your<br><span>idea into reality.</span></h3>
-
-        <p>
-          Share your project details using this form.
-          We'll review your enquiry and get back to you.
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="status-dot"></span> INDEPENDENT DIGITAL CREATIVE STUDIO</div>
+
+        <h1>We create<br>digital <span>experiences.</span></h1>
+
+        <p class="hero-description">
+          Transforming ideas into meaningful digital experiences through
+          thoughtful design, modern technology and creativity.
         </p>
 
-        <div class="contact-highlight">
-          <span>✦</span> Creative ideas. Digital experiences.
+        <div class="hero-actions">
+          <a href="#work" class="btn-primary">Explore Our Work <i data-lucide="arrow-up-right"></i></a>
+          <a href="#services" class="btn-secondary">Discover Services <i data-lucide="arrow-down"></i></a>
         </div>
 
+        <div class="hero-meta">
+          <div><strong>01</strong><span>Creative thinking</span></div>
+          <div><strong>02</strong><span>Digital solutions</span></div>
+          <div><strong>03</strong><span>Built with purpose</span></div>
+        </div>
       </div>
 
-      <form
-        class="order-form"
-        id="orderForm"
-        action="https://formspree.io/f/maejqagz"
-        method="POST"
-      >
+      <div class="hero-visual">
+        <div class="visual-label"><span>CREATIVITY IN ORBIT</span><span>EST. 2026</span></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="planet">
+          <div class="planet-shine"></div>
+          <div class="planet-land"></div>
+        </div>
+        <div class="orbit-point point-one"></div>
+        <div class="orbit-point point-two"></div>
+        <div class="visual-caption">
+          <span class="caption-line"></span>
+          <span>IDEAS WITHOUT LIMITS</span>
+        </div>
+      </div>
 
-        <input
-          type="hidden"
-          name="_subject"
-          value="New Enquiry - ANURAG CREATIONS"
-        >
+      <div class="hero-bottom">
+        <span>SCROLL TO EXPLORE</span>
+        <i data-lucide="arrow-down"></i>
+        <span>DESIGN · DEVELOP · CREATE</span>
+      </div>
+    </section>
 
-        <label for="customerName">YOUR NAME</label>
+    <section class="intro section reveal">
+      <div class="section-tag">01 / OUR APPROACH</div>
+      <div>
+        <h2>Good ideas deserve<br><span>great execution.</span></h2>
+        <p>We bring design and technology together to build digital experiences that look beautiful, feel intuitive and make an impact.</p>
+      </div>
+    </section>
 
-        <input
-          type="text"
-          id="customerName"
-          name="name"
-          placeholder="Enter your name"
-          required
-        >
+    <section class="services section reveal" id="services">
+      <div class="section-heading">
+        <div>
+          <div class="section-tag">02 / WHAT WE DO</div>
+          <h2>Creative services.<br><span>Thoughtful solutions.</span></h2>
+        </div>
+        <p>Everything you need to build a stronger digital presence.</p>
+      </div>
 
-        <label for="customerService">SELECT A SERVICE</label>
+      <div class="service-grid">
+        <article class="glass-card service-card">
+          <div class="card-top"><span>01</span><i data-lucide="code-2"></i></div>
+          <h3>Web Development</h3>
+          <p>Modern, responsive websites crafted for performance, usability and visual impact.</p>
+          <a href="#contact">Explore service <i data-lucide="arrow-up-right"></i></a>
+        </article>
 
-        <select id="customerService" name="service" required>
-          <option value="">Choose a service</option>
-          <option>Website Development</option>
-          <option>Graphic Designing</option>
-          <option>Video Editing</option>
-          <option>Creative Projects</option>
-          <option>Other</option>
-        </select>
+        <article class="glass-card service-card">
+          <div class="card-top"><span>02</span><i data-lucide="palette"></i></div>
+          <h3>Graphic Design</h3>
+          <p>Distinctive visual identities, creative graphics and designs that communicate clearly.</p>
+          <a href="#contact">Explore service <i data-lucide="arrow-up-right"></i></a>
+        </article>
 
-        <label for="projectDetails">PROJECT DETAILS</label>
+        <article class="glass-card service-card">
+          <div class="card-top"><span>03</span><i data-lucide="clapperboard"></i></div>
+          <h3>Video Editing</h3>
+          <p>Engaging edits, clean transitions and compelling visual stories for digital platforms.</p>
+          <a href="#contact">Explore service <i data-lucide="arrow-up-right"></i></a>
+        </article>
+      </div>
+    </section>
 
-        <textarea
-          id="projectDetails"
-          name="project_details"
-          rows="5"
-          placeholder="Describe what you want to create..."
-          required
-        ></textarea>
+    <section class="work section reveal" id="work">
+      <div class="section-heading">
+        <div>
+          <div class="section-tag">03 / SELECTED CONCEPTS</div>
+          <h2>Ideas brought<br><span>to the screen.</span></h2>
+        </div>
+        <p>A glimpse into the creative direction and digital concepts of our studio.</p>
+      </div>
 
-        <label for="customerBudget">YOUR BUDGET (OPTIONAL)</label>
+      <div class="project-grid">
+        <article class="project-card project-large">
+          <div class="project-art art-one"><div class="art-orb"></div><span>ONEPLACE</span></div>
+          <div class="project-info"><div><span>PRODUCTIVITY / WEB CONCEPT</span><h3>One space. More possibilities.</h3></div><i data-lucide="arrow-up-right"></i></div>
+        </article>
 
-        <select id="customerBudget" name="budget">
-          <option value="">Select your budget</option>
-          <option>Below ₹500</option>
-          <option>₹500 – ₹1000</option>
-          <option>₹1000 – ₹3000</option>
-          <option>₹3000+</option>
-          <option>Not decided</option>
-        </select>
+        <article class="project-card">
+          <div class="project-art art-two"><div class="art-lines"></div><span>NOVA</span></div>
+          <div class="project-info"><div><span>TECHNOLOGY / CONCEPT</span><h3>Designing tomorrow.</h3></div><i data-lucide="arrow-up-right"></i></div>
+        </article>
 
-        <label for="customerContact">CONTACT METHOD</label>
-
-        <input
-          type="text"
-          id="customerContact"
-          name="contact"
-          placeholder="Email or preferred contact method"
-          required
-        >
-
-        <button type="submit" class="submit-btn">
-          SEND ENQUIRY ↗
-        </button>
-
-        <p class="form-note">
-          Your enquiry will be reviewed before confirmation.
-          Please do not submit passwords or sensitive personal information.
-        </p>
-
-      </form>
-
+        <article class="project-card">
+          <div class="project-art art-three"><div class="art-circle"></div><span>CREATIVE</span></div>
+          <div class="project-info"><div><span>BRANDING / CONCEPT</span><h3>Visuals with character.</h3></div><i data-lucide="arrow-up-right"></i></div>
+        </article>
+      </div>
+      <p class="project-note">* Portfolio visuals are creative concepts and demonstrations.</p>
+    </section>
+<section class="pricing-section section reveal" id="pricing">
+  <div class="section-heading">
+    <div>
+      <div class="section-tag">04 / OUR PRICING</div>
+      <h2>Simple pricing.<br><span>Creative possibilities.</span></h2>
     </div>
+    <p>Premium creative solutions with affordable starting prices.</p>
+  </div>
 
-  </section>
+  <div class="pricing-grid">
 
-  <!-- FOOTER -->
+    <article class="price-card">
+      <span class="price-tag">STARTER</span>
+      <h3>Graphic Design</h3>
+      <p>Creative visuals for your ideas.</p>
+      <div class="price">₹200 <small>/ starting</small></div>
+      <ul>
+        <li>Custom graphics</li>
+        <li>Social media designs</li>
+        <li>High-quality delivery</li>
+      </ul>
+      <a href="#contact" class="price-button">Get Started ↗</a>
+    </article>
+
+    <article class="price-card featured">
+      <span class="price-tag">POPULAR</span>
+      <h3>Video Editing</h3>
+      <p>Make your videos stand out.</p>
+      <div class="price">₹300 <small>/ starting</small></div>
+      <ul>
+        <li>Clean video editing</li>
+        <li>Transitions and effects</li>
+        <li>Social media ready</li>
+      </ul>
+      <a href="#contact" class="price-button">Get Started ↗</a>
+    </article>
+
+    <article class="price-card">
+      <span class="price-tag">PREMIUM</span>
+      <h3>Web Development</h3>
+      <p>Build your digital presence.</p>
+      <div class="price">₹999 <small>/ starting</small></div>
+      <ul>
+        <li>Responsive website</li>
+        <li>Modern UI design</li>
+        <li>Basic functionality</li>
+      </ul>
+      <a href="#contact" class="price-button">Get Started ↗</a>
+    </article>
+
+  </div>
+  <p class="pricing-note">Final price depends on project requirements.</p>
+</section>
+    <section class="about section reveal" id="about">
+      <div class="about-visual"><div class="about-monogram">A<span>.</span></div><div class="about-orbit"></div><span>CREATIVITY MEETS TECHNOLOGY</span></div>
+      <div class="about-content">
+        <div class="section-tag">04 / WHO WE ARE</div>
+        <h2>Small studio.<br><span>Big imagination.</span></h2>
+        <p>ANURAG CREATIONS is an independent digital creative studio focused on turning ideas into thoughtful digital experiences.</p>
+        <p>Our approach is simple: understand the idea, design with purpose and build with care.</p>
+        <a href="#contact" class="text-link">Let's create something <i data-lucide="arrow-up-right"></i></a>
+      </div>
+    </section>
+
+    <section class="contact section reveal" id="contact">
+      <div class="contact-panel">
+        <div class="section-tag">05 / START A PROJECT</div>
+        <h2>Have an idea?<br><span>Let's make it real.</span></h2>
+        <p>Tell us a little about your project. We'll get back to you to discuss the next steps.</p>
+
+        <form id="orderForm">
+          <div class="form-row">
+            <label>Your name<input type="text" name="name" placeholder="Enter your name" required></label>
+            <label>Email address<input type="email" name="email" placeholder="you@example.com" required></label>
+          </div>
+          <label>Service you're interested in
+            <label>Choose Your Service & Budget
+  <select name="service" id="serviceSelect" required>
+    <option value="">Select a service</option>
+    <option value="Graphic Design - Starting ₹200">Graphic Design — ₹200 onwards</option>
+    <option value="Video Editing - Starting ₹300">Video Editing — ₹300 onwards</option>
+    <option value="Website Development - Starting ₹999">Website Development — ₹999 onwards</option>
+  </select>
+</label>
+          <label>Tell us about your idea<textarea name="message" rows="4" placeholder="A few details about your project..." required></textarea></label>
+          <button type="submit" class="btn-primary form-button">Send Enquiry <i data-lucide="arrow-up-right"></i></button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
   <footer class="footer">
-
-    <div class="footer-main">
-
-      <div class="footer-brand">
-
-        <div class="footer-logo">AC</div>
-
-        <h3>ANURAG <span>CREATIONS</span></h3>
-
-        <p>WE CREATE DIGITAL EXPERIENCES.</p>
-
-      </div>
-
-      <div class="footer-links">
-
-        <h4>EXPLORE</h4>
-
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-
-      </div>
-
-      <div class="footer-links">
-
-        <h4>GET STARTED</h4>
-
-        <a href="#packages">Packages</a>
-        <a href="#process">Our Process</a>
-        <a href="#contact">Send Enquiry</a>
-
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-
-      <p>© 2026 ANURAG CREATIONS. ALL RIGHTS RESERVED.</p>
-
-      <span>DESIGNED WITH CREATIVITY.</span>
-
-    </div>
-
+    <a href="#" class="brand"><span class="brand-mark">A<span>.</span></span><span>ANURAG <b>CREATIONS</b></span></a>
+    <p>WE CREATE DIGITAL EXPERIENCES.</p>
+    <span>© <span id="year"></span> ANURAG CREATIONS. ALL RIGHTS RESERVED.</span>
   </footer>
 
-  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
-
 </body>
 </html>

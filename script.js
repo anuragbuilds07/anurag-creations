@@ -1,291 +1,251 @@
-const container = document.getElementById("planet-container");
+document.addEventListener("DOMContentLoaded", () => {
+  // Icons
+  if (window.lucide) lucide.createIcons();
 
-if (!container || typeof THREE === "undefined") {
-  console.error("Planet container or Three.js not found!");
-} else {
+  // Mobile navigation
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
 
-  // SCENE
-  const scene = new THREE.Scene();
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      const open = navLinks.classList.contains("open");
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      const icon = menuToggle.querySelector("i");
+      if (icon) {
+        icon.setAttribute("data-lucide", open ? "x" : "menu");
+        lucide.createIcons();
+      }
+    });
 
-  const camera = new THREE.PerspectiveCamera(
-    45,
-    container.clientWidth / container.clientHeight,
-    0.1,
-    100
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        const icon = menuToggle.querySelector("i");
+        if (icon) {
+          icon.setAttribute("data-lucide", "menu");
+          lucide.createIcons();
+        }
+        menuToggle.setAttribute("aria-label", "Open menu");
+      });
+    });
+  }
+
+  // Footer year
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Reveal animations
+  const revealElements = document.querySelectorAll(
+    ".section, .service-card, .project-card"
   );
 
-  camera.position.z = 6.2;
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-  // RENDERER
-  const renderer = new THREE.WebGLRenderer({
-    alpha: true,
-    antialias: true
-  });
+    revealElements.forEach(element => {
+      element.classList.add("reveal");
+      observer.observe(element);
+    });
+  } else {
+    revealElements.forEach(element => element.classList.add("visible"));
+  }
 
-  renderer.setClearColor(0x000000, 0);
-renderer.setClearAlpha(0);
+  // 3D Earth
+  const planetElement = document.querySelector(".planet");
 
-  renderer.setSize(
-    container.clientWidth,
-    container.clientHeight
-  );
+  if (planetElement && window.THREE) {
+    planetElement.innerHTML = "";
 
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, 2)
-  );
+    const scene = new THREE.Scene();
 
-  renderer.outputEncoding = THREE.sRGBEncoding;
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      1,
+      0.1,
+      100
+    );
+    camera.position.z = 3.2;
 
-  container.innerHTML = "";
-  container.appendChild(renderer.domElement);
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true
+    });
 
-  // EARTH GROUP
-  const earthGroup = new THREE.Group();
-  scene.add(earthGroup);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(205, 205);
+    planetElement.appendChild(renderer.domElement);
 
-  const loader = new THREE.TextureLoader();
+    const geometry = new THREE.SphereGeometry(1, 96, 96);
 
-  // EARTH TEXTURE
-  const earthTexture = loader.load(
-    "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg"
-  );
+    const material = new THREE.MeshPhongMaterial({
+      color: 0x287ecb,
+      shininess: 18,
+      specular: new THREE.Color(0x294d78)
+    });
 
-  earthTexture.encoding = THREE.sRGBEncoding;
+    const earth = new THREE.Mesh(geometry, material);
+    scene.add(earth);
 
-  const earthGeometry = new THREE.SphereGeometry(
-    1.4, 96, 96
-  );
+    const light = new THREE.DirectionalLight(0xffffff, 2);
+    light.position.set(4, 2, 5);
+    scene.add(light);
 
-  const earthMaterial = new THREE.MeshStandardMaterial({
-    map: earthTexture,
-    roughness: 0.9,
-    metalness: 0
-  });
+    const ambient = new THREE.AmbientLight(0x6688bb, 1.1);
+    scene.add(ambient);
 
-  const earth = new THREE.Mesh(
-    earthGeometry,
-    earthMaterial
-  );
-
-  earthGroup.add(earth);
-
-  // CLOUDS
-  const cloudTexture = loader.load(
-    "https://threejs.org/examples/textures/planets/earth_clouds_1024.png"
-  );
-
-  const clouds = new THREE.Mesh(
-    new THREE.SphereGeometry(1.42, 96, 96),
-    new THREE.MeshStandardMaterial({
-      map: cloudTexture,
-      transparent: true,
-      opacity: 0.35,
-      depthWrite: false
-    })
-  );
-
-  earthGroup.add(clouds);
-
-  // ATMOSPHERE
-  const atmosphere = new THREE.Mesh(
-    new THREE.SphereGeometry(1.49, 64, 64),
-    new THREE.MeshBasicMaterial({
-      color: 0x168cff,
+    const atmosphereGeometry = new THREE.SphereGeometry(1.045, 64, 64);
+    const atmosphereMaterial = new THREE.MeshBasicMaterial({
+      color: 0x399cff,
       transparent: true,
       opacity: 0.13,
       side: THREE.BackSide
-    })
-  );
+    });
 
-  earthGroup.add(atmosphere);
-
- // CINEMATIC EARTH LIGHTING
-
-scene.add(new THREE.AmbientLight(0xffffff, 0.45));
-
-const sunlight = new THREE.DirectionalLight(
-  0xffffff,
-  1.8
-);
-
-sunlight.position.set(-3, 2, 4);
-scene.add(sunlight);
-
-const blueLight = new THREE.PointLight(
-  0x0088ff,
-  1.5
-);
-
-blueLight.position.set(3, -2, 3);
-scene.add(blueLight);
-
-
- // PREMIUM CINEMATIC ORBIT SYSTEM
-
-const ringGroup = new THREE.Group();
-scene.add(ringGroup);
-
-function createOrbit(radius, tube, color, opacity, tilt, arc) {
-  const orbit = new THREE.Group();
-
-  // Main glowing line
-  const line = new THREE.Mesh(
-    new THREE.TorusGeometry(radius, tube, 16, 240, arc),
-    new THREE.MeshBasicMaterial({
-      color: color,
-      transparent: true,
-      opacity: opacity,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    })
-  );
-
-  // Outer soft glow
-  const glow = new THREE.Mesh(
-    new THREE.TorusGeometry(radius, tube * 3, 12, 240, arc),
-    new THREE.MeshBasicMaterial({
-      color: color,
-      transparent: true,
-      opacity: 0.10,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    })
-  );
-
-  orbit.add(glow);
-  orbit.add(line);
-
-  orbit.rotation.x = tilt;
-  orbit.rotation.y = 0.25;
-
-  ringGroup.add(orbit);
-
-  return orbit;
-}
-
-// Full elegant orbit
-const orbit1 = createOrbit(
-  1.95, 0.009, 0x168cff, 0.85,
-  1.15, Math.PI * 2
-);
-
-// Open energy orbit
-const orbit2 = createOrbit(
-  2.13, 0.014, 0x65dfff, 0.95,
-  1.32, Math.PI * 1.65
-);
-
-// Fine outer orbit
-const orbit3 = createOrbit(
-  2.28, 0.006, 0x168cff, 0.65,
-  1.05, Math.PI * 1.8
-);
-
-ringGroup.scale.set(1.12, 0.82, 1);
-
-  // ANIMATION
-  function animate() {
-
-    requestAnimationFrame(animate);
-
-    earth.rotation.y += 0.0018;
-    clouds.rotation.y += 0.0022;
-
-    ringGroup.rotation.z += 0.0005;
-
-orbit1.rotation.z += 0.0003;
-orbit2.rotation.z -= 0.0008;
-orbit3.rotation.z += 0.0004;
-
-    renderer.render(scene, camera);
-  }
-
-  animate();
-
-  // RESPONSIVE SCREEN
-  window.addEventListener("resize", () => {
-
-    const width = container.clientWidth;
-    const height = container.clientHeight;
-
-    if (!width || !height) return;
-
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(width, height);
-  });
-
-}
-// FULL SCREEN ANIMATED STARFIELD
-
-const starBackground = document.getElementById("star-background");
-
-if (starBackground) {
-  const starScene = new THREE.Scene();
-
-  const starCamera = new THREE.PerspectiveCamera(
-    60,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    100
-  );
-
-  starCamera.position.z = 15;
-
-  const starRenderer = new THREE.WebGLRenderer({
-    alpha: true,
-    antialias: true
-  });
-
-  starRenderer.setSize(window.innerWidth, window.innerHeight);
-  starRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  starBackground.appendChild(starRenderer.domElement);
-
-  const positions = [];
-
-  for (let i = 0; i < 1800; i++) {
-    positions.push(
-      (Math.random() - 0.5) * 45,
-      (Math.random() - 0.5) * 28,
-      (Math.random() - 0.5) * 35
+    const atmosphere = new THREE.Mesh(
+      atmosphereGeometry,
+      atmosphereMaterial
     );
+    scene.add(atmosphere);
+
+    // Load Earth texture
+    const textureLoader = new THREE.TextureLoader();
+
+    textureLoader.load(
+      "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
+      texture => {
+        material.map = texture;
+        material.color.set(0xffffff);
+        material.needsUpdate = true;
+      },
+      undefined,
+      () => {
+        console.warn("Earth texture could not be loaded.");
+      }
+    );
+
+    // Responsive renderer
+    function resizeEarth() {
+      const size = Math.min(
+        planetElement.clientWidth,
+        planetElement.clientHeight
+      );
+
+      renderer.setSize(size, size);
+      camera.aspect = 1;
+      camera.updateProjectionMatrix();
+    }
+
+    resizeEarth();
+    window.addEventListener("resize", resizeEarth);
+
+    // Animation
+    function animate() {
+      requestAnimationFrame(animate);
+
+      earth.rotation.y += 0.0025;
+      atmosphere.rotation.y += 0.0015;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
   }
 
-  const geometry = new THREE.BufferGeometry();
+  // Contact form
+  const orderForm = document.getElementById("orderForm");
+  const formStatus = document.getElementById("formStatus");
 
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(positions, 3)
-  );
+  if (orderForm && formStatus) {
+    orderForm.addEventListener("submit", async event => {
+      event.preventDefault();
 
-  const material = new THREE.PointsMaterial({
-    color: 0x9bdcff,
-    size: 0.045,
-    transparent: true,
-    opacity: 0.9,
-    sizeAttenuation: true
-  });
+      if (!orderForm.reportValidity()) return;
 
-  const stars = new THREE.Points(geometry, material);
-  starScene.add(stars);
+      const submitButton = orderForm.querySelector('button[type="submit"]');
+      formStatus.textContent = "Sending your enquiry...";
+      submitButton.disabled = true;
 
-  function animateStars() {
-    requestAnimationFrame(animateStars);
+      try {
+        const response = await fetch(
+          "https://formspree.io/f/xwlbvdro",
+          {
+            method: "POST",
+            body: new FormData(orderForm),
+            headers: { Accept: "application/json" }
+          }
+        );
 
-    stars.rotation.y += 0.00015;
-    stars.rotation.x += 0.00004;
+        if (!response.ok) throw new Error("Submission failed");
 
-    starRenderer.render(starScene, starCamera);
+        window.location.href = "thank-you.html";
+      } catch (error) {
+        formStatus.textContent =
+          "Unable to send right now. Please try again later.";
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
   }
+});
+// Auto-select service from pricing cards
+document.querySelectorAll(".price-button").forEach(button => {
+  button.addEventListener("click", () => {
+    const card = button.closest(".price-card");
+    const serviceName = card.querySelector("h3").textContent;
+    const serviceSelect = document.getElementById("serviceSelect");
 
-  animateStars();
-
-  window.addEventListener("resize", () => {
-    starCamera.aspect = window.innerWidth / window.innerHeight;
-    starCamera.updateProjectionMatrix();
-
-    starRenderer.setSize(window.innerWidth, window.innerHeight);
+    if (serviceSelect) {
+      serviceSelect.value =
+        serviceName === "Web Development"
+          ? "Website Development - Starting ₹999"
+          : serviceName === "Graphic Design"
+          ? "Graphic Design - Starting ₹200"
+          : "Video Editing - Starting ₹300";
+    }
   });
-}
+});
+// PREMIUM LOADING ANIMATION
+
+window.addEventListener("load", () => {
+  const loader = document.getElementById("pageLoader");
+  const progress = document.getElementById("loaderProgress");
+  const percent = document.getElementById("loaderPercent");
+
+  if (!loader || !progress || !percent) return;
+
+  let value = 0;
+
+  const loading = setInterval(() => {
+    value += 2;
+
+    if (value >= 100) {
+      value = 100;
+      clearInterval(loading);
+
+      setTimeout(() => {
+        loader.classList.add("hidden");
+        document.body.classList.add("page-loaded");
+      }, 350);
+    }
+
+    progress.style.width = value + "%";
+    percent.textContent = value + "%";
+  }, 30);
+});
+// NAVBAR SCROLL EFFECT
+
+const navbar = document.querySelector(".navbar");
+
+window.addEventListener("scroll", () => {
+  if (navbar) {
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+  }
+});
